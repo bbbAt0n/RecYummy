@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="RecYummy Matrix Arrow">
+  <rect x="16" y="16" width="480" height="480" fill="#21222A" stroke="#737583" stroke-width="12"/>
+  <!-- REC signal square top-right -->
+  <rect x="380" y="76" width="56" height="56" rx="28" fill="#DE958B"/>
+  <!-- 5x5 matrix downward capture arrow -->
+  <g fill="#EAECF7">
+    <!-- shaft -->
+    <rect x="228" y="84" width="56" height="56"/>
+    <rect x="228" y="156" width="56" height="56"/>
+    <rect x="228" y="228" width="56" height="56"/>
+    <!-- chevron arms -->
+    <rect x="84" y="228" width="56" height="56"/>
+    <rect x="372" y="228" width="56" height="56"/>
+    <rect x="156" y="300" width="56" height="56"/>
+    <rect x="228" y="300" width="56" height="56"/>
+    <rect x="300" y="300" width="56" height="56"/>
+    <rect x="228" y="372" width="56" height="56"/>
+  </g>
+</svg>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title">
+  <title id="title">Recummy App Icon</title>
+  <defs>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F2BA5E"/>
+      <stop offset="55%" stop-color="#E5A84B"/>
+      <stop offset="100%" stop-color="#C99A56"/>
+    </linearGradient>
+    <linearGradient id="creamGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F5F0E6"/>
+    </linearGradient>
+    <filter id="shadow" x="-8%" y="-8%" width="116%" height="116%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000000" flood-opacity="0.40"/>
+    </filter>
+  </defs>
+
+  <!-- Dark Graphite Base -->
+  <rect width="512" height="512" rx="108" fill="#141513"/>
+  <rect x="7" y="7" width="498" height="498" rx="101" fill="none" stroke="#2D302A" stroke-width="3"/>
+
+  <!-- 1. The Arrow (Warm Amber Gold) -->
+  <g filter="url(#shadow)">
+    <path d="M 216 76 Q 216 54 242 54 H 270 Q 296 54 296 76 V 218 Q 296 234 314 234 H 356 C 376 234 382 248 366 262 L 266 344 C 260 349 252 349 246 344 L 146 262 C 130 248 136 234 156 234 H 198 Q 216 234 216 218 Z" fill="url(#goldGrad)" stroke="#F0B85E" stroke-width="3.5" stroke-linejoin="round"/>
+  </g>
+
+  <!-- 2. The Splash / Puddle (Milky Cream White with Amber Gold Outline) -->
+  <g filter="url(#shadow)">
+    <path d="M 235 312 C 244 324 268 324 277 312 C 285 324 283 344 291 356 C 299 368 316 366 325 353 C 335 339 335 321 345 312 C 354 304 365 310 363 321 C 360 335 350 346 350 358 C 350 371 362 373 371 362 C 382 348 386 331 399 324 C 410 318 420 325 417 336 C 414 349 400 356 390 368 C 381 378 385 387 398 384 C 412 381 421 375 432 380 C 443 385 443 397 433 404 C 424 411 408 408 396 411 C 384 414 382 422 392 428 C 403 434 418 434 422 445 C 426 456 416 463 405 462 C 389 461 378 453 365 453 C 348 453 337 465 321 475 C 303 487 280 492 256 492 C 232 492 209 487 191 475 C 175 465 164 453 147 453 C 134 453 123 461 107 462 C 96 463 86 456 90 445 C 94 434 109 434 120 428 C 130 422 128 414 116 411 C 104 408 88 411 79 404 C 69 397 69 385 80 380 C 91 375 100 381 114 384 C 127 387 131 378 122 368 C 112 356 98 349 95 336 C 92 325 102 318 113 324 C 126 331 130 348 141 362 C 150 373 162 371 162 358 C 162 346 152 335 149 321 C 147 310 158 304 167 312 C 177 321 177 339 187 353 C 196 366 213 368 221 356 C 229 344 227 324 235 312 Z" fill="url(#creamGrad)" stroke="#C99A56" stroke-width="6" stroke-linejoin="round"/>
+  </g>
+</svg>
