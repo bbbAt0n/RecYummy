@@ -370,9 +370,21 @@ def test_continuous_live_recording_resumes_and_concats(tmp_path: Path, monkeypat
         app._on_app_update_checked({"has_update": True, "latest_version": "0.2.0", "download_url": "https://example.invalid/RecYummy.exe"})
         root.update_idletasks()
         assert app.btn_header_update.winfo_manager() == "pack"
-        app._on_app_update_checked({"has_update": False, "latest_version": "0.1.0"})
+        app._on_app_update_checked({"has_update": False, "latest_version": "0.1.1"})
         root.update_idletasks()
         assert app.btn_header_update.winfo_manager() == ""
+
+        # Error message stripping does not split on the colon in https://
+        app.url_var.set("https://example.com/room/")
+        app._analyze_seq = 12
+        app._on_auto_analyze_err(
+            12,
+            "https://example.com/room/",
+            "Failed to fetch formats for https://example.com/room/: HTTP 403 (Forbidden)",
+        )
+        meta_err = app.card_meta_label.cget("text")
+        assert "✕ HTTP 403 (Forbidden)" in meta_err
+        assert "//example.com" not in meta_err
     finally:
         root.destroy()
 

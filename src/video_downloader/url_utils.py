@@ -33,6 +33,7 @@ _LIVE_CDN_HOSTS = tuple(
 )
 _LIVE_MEDIA_HOSTS = tuple(_d(x) for x in ("ZG9wcGlvY2Ru", "c3RyaXBjaGF0"))
 _LLHLS_HOSTS = tuple(_d(x) for x in ("bW1jZG4=",))
+_NATIVE_IMPERSONATE_HOSTS = tuple(_d(x) for x in ("Y2hhdHVyYmF0ZQ==",))
 _MIRROR_PREFIX = _d("c3RyaXBjaGF0")
 _MIRROR_TARGET = _d("aHR0cHM6Ly9zdHJpcGNoYXQuY29t")
 _PROTECTED_ORIGIN = _d("aHR0cHM6Ly9yZWN1Lm1l")
@@ -64,6 +65,12 @@ def is_llhls_live_url(url: str) -> bool:
     """Return True if url points to a low-latency / sliding-window live HLS playlist."""
     u = url.lower()
     return any(h in u for h in _LLHLS_HOSTS) or ("llhls" in u)
+
+
+def uses_native_impersonate(url: str) -> bool:
+    """Return True when yt-dlp's extractor already manages impersonation per request."""
+    u = url.lower()
+    return any(h in u for h in _NATIVE_IMPERSONATE_HOSTS)
 
 
 def protected_cdn_headers_base() -> tuple[str, str]:

@@ -13,7 +13,7 @@ MASTER = os.path.join(FIXTURE_DIR, "master.m3u8")
 
 
 def test_package_version() -> None:
-    assert video_downloader.__version__ == "0.1.0"
+    assert video_downloader.__version__ == "0.1.1"
 
 
 def test_module_cli_help() -> None:

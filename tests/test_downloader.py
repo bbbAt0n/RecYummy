@@ -949,6 +949,67 @@ def test_check_app_update_detects_newer_release(monkeypatch):
     assert downloader._parse_semver("v0.10.2") > downloader._parse_semver("0.2.9")
 
 
+def test_native_impersonate_host_skips_global_impersonate_opt(monkeypatch):
+    from video_downloader.url_utils import _d, uses_native_impersonate
+
+    native_url = f"https://{_d('Y2hhdHVyYmF0ZQ==')}.com/demo_room/"
+    other_url = f"https://{_d('c3RyaXBjaGF0')}.com/demo_room/"
+    assert uses_native_impersonate(native_url) is True
+    assert uses_native_impersonate(other_url) is False
+
+    seen_opts = []
+
+    class FakeYDL:
+        def __init__(self, opts):
+            seen_opts.append(opts)
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            return False
+
+        def extract_info(self, url, download=False):
+            return {"title": "demo", "is_live": True, "formats": [{"format_id": "best", "height": 1080}]}
+
+    monkeypatch.setattr(downloader.yt_dlp, "YoutubeDL", FakeYDL)
+    dl = downloader.Downloader()
+    dl.get_info(native_url)
+    assert "impersonate" not in seen_opts[-1]
+
+    dl.get_info(other_url)
+    assert "impersonate" in seen_opts[-1]
+
+
+def test_llhls_proxy_http_get_omits_spoofed_user_agent():
+    captured_headers = []
+
+    class FakeResp:
+        content = b"#EXTM3U"
+
+        def raise_for_status(self):
+            pass
+
+    class FakeSession:
+        def get(self, url, headers=None, timeout=6.0):
+            captured_headers.append(dict(headers or {}))
+            return FakeResp()
+
+        def close(self):
+            pass
+
+    srv = downloader._LiveHlsProxyServer("https://edge.example.invalid/chunk.m3u8", None, referer="https://example.invalid/")
+    try:
+        srv._session = FakeSession()
+        data = srv._http_get("https://edge.example.invalid/chunk.m3u8")
+        assert data == b"#EXTM3U"
+        assert "User-Agent" not in captured_headers[0]
+        assert captured_headers[0]["Referer"] == "https://example.invalid/"
+    finally:
+        srv.stop()
+
+
+
 
 
 

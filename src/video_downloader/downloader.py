@@ -41,6 +41,7 @@ from .url_utils import (
     sanitize_filename,
     sanitize_url,
     suggest_filename,
+    uses_native_impersonate,
 )
 
 logger = logging.getLogger(__name__)
@@ -525,19 +526,20 @@ class _LiveHlsProxyServer:
         self._poller_thread = threading.Thread(target=self._poll_loop, daemon=True)
 
     def _http_get(self, target_url: str, timeout: float = 6.0) -> bytes:
-        headers = {
-            "User-Agent": DEFAULT_USER_AGENT,
-            "Referer": self.referer,
-        }
         try:
             if self._session is None:
                 from curl_cffi import requests as c_req
                 self._session = c_req.Session(impersonate="chrome")
-            resp = self._session.get(target_url, headers=headers, timeout=timeout)
+            # Let curl_cffi supply its coherent native User-Agent matching its TLS/sec-ch-ua profile
+            resp = self._session.get(target_url, headers={"Referer": self.referer}, timeout=timeout)
             resp.raise_for_status()
             return resp.content
         except ImportError:
             import urllib.request
+            headers = {
+                "User-Agent": DEFAULT_USER_AGENT,
+                "Referer": self.referer,
+            }
             req = urllib.request.Request(target_url, headers=headers)
             with urllib.request.urlopen(req, timeout=timeout) as resp:
                 return resp.read()
@@ -1355,7 +1357,7 @@ class Downloader:
             opts["js_runtimes"] = {"node": {"path": _find_tool("node")}}
         if headers or ".m3u8" in norm_url.lower() or is_protected_cdn_url(norm_url):
             opts["http_headers"] = all_headers
-        if is_live_cam_url(norm_url):
+        if is_live_cam_url(norm_url) and not uses_native_impersonate(norm_url):
             try:
                 from yt_dlp.networking.impersonate import ImpersonateTarget
                 opts["impersonate"] = ImpersonateTarget("chrome")
@@ -1795,7 +1797,7 @@ class Downloader:
                 }
             if headers or is_hls_candidate:
                 opts["http_headers"] = all_headers
-            if is_live_cam_url(norm_url):
+            if is_live_cam_url(norm_url) and not uses_native_impersonate(norm_url):
                 try:
                     from yt_dlp.networking.impersonate import ImpersonateTarget
                     opts["impersonate"] = ImpersonateTarget("chrome")

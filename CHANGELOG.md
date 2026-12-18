@@ -1,5 +1,17 @@
 # Changelog
 
+## v0.1.1
+
+### English
+- Fixed `HTTP 403` errors on live HLS streams caused by forcing global browser impersonation onto CDN playlist requests.
+- Kept native `curl_cffi` `User-Agent` / TLS headers coherent inside the local live HLS proxy.
+- Fixed error message formatting on the preview card so URLs containing `https://` are stripped cleanly instead of splitting on the first colon.
+
+### Русский
+- Исправлена ошибка `HTTP 403` на живых HLS-потоках из-за принудительной глобальной подмены браузера на запросах к CDN-плейлисту.
+- Локальный HLS-прокси теперь использует согласованные встроенные заголовки `User-Agent` и TLS-профиль `curl_cffi`.
+- Исправлена обрезка текста ошибки на карточке предпросмотра (убрано лишнее разбиение по двоеточию в `https://`).
+
 ## v0.1.0
 
 ### English

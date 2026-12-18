@@ -624,7 +624,8 @@ class ReadoutVideoDownloaderApp(VideoDownloaderApp):
         self.status_var.set("")
         self._update_download_btn_state()
         clean_err = re.sub(r";\s*please report this issue.*$", "", err_msg, flags=re.IGNORECASE).strip()
-        if ":" in clean_err:
+        clean_err = re.sub(r"^Failed to fetch formats for\s+https?://\S+?:\s*", "", clean_err, flags=re.IGNORECASE).strip()
+        if "://" not in clean_err and ":" in clean_err:
             clean_err = clean_err.split(":", 1)[-1].strip() or clean_err
         self.card_meta_label.configure(text=f"{src_name} · ✕ {clean_err[:84]}")
 
